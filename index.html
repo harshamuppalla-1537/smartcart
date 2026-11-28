@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b"><title>CartIQ — Intelligent Shopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="logo">Q</span><span>cart<span>IQ</span></span></a>
+  <div class="store"><div class="store-icon">⌂</div><div><small>YOUR STORE</small><b>FreshMart · Chennai</b><small class="open"><i></i> Open now · Closes 10 PM</small></div><span>⌄</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav active" data-view="shop"><span>▦</span> Discover <kbd>01</kbd></button>
+    <button class="nav" data-view="cart"><span>🛒</span> Smart cart <b id="navCount">0</b></button>
+    <button class="nav" data-view="list"><span>☷</span> Shopping list</button>
+    <button class="nav" data-view="insights"><span>◒</span> Spending insights</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="smart-card"><div class="spark">✦</div><b>CartIQ intelligence</b><p>Smart suggestions help you shop better and save more.</p><button id="tipsBtn">Explore smart tips ↗</button></div>
+    <div class="profile"><div class="avatar">H</div><div><b>Guest shopper</b><small>Personal shopping space</small></div><span>···</span></div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar"><div class="mobile-brand"><span class="logo">Q</span> cart<span>IQ</span></div><div class="crumb">FreshMart <span>/</span> <b id="crumb">Discover</b></div>
+<div class="topright"><div class="connected"><i></i> Smart cart connected</div><button class="round" id="themeBtn" title="Toggle theme">☾</button><button class="round" id="helpBtn" title="Help">?</button><div class="avatar">H</div></div></header>
+
+<section class="view active" id="view-shop">
+  <div class="welcome"><div><div class="eyebrow">SATURDAY, NOVEMBER 28, 2026 · SESSION #CIQ-2048</div><h1>Shop smarter, <em>not harder.</em></h1><p>Personalized picks, live cart tracking and a faster checkout — all in one place.</p></div><div class="session-pill"><i></i><div><small>SESSION STATUS</small><b>Active & syncing</b></div></div></div>
+  <div class="hero">
+    <div class="hero-copy"><span class="tag">YOUR SMART SHOPPING ASSISTANT</span><h2>Every aisle.<br><em>One intelligent cart.</em></h2><p>Stay on budget, find products faster and get helpful suggestions while you shop.</p><button class="hero-btn" data-goto="cart">Open my smart cart <span>→</span></button></div>
+    <div class="hero-visual"><div class="halo"></div><div class="big-cart">🛒</div><div class="float-chip chip-a">✓ Item synced</div><div class="float-chip chip-b">✦ Smart deal found</div><div class="float-chip chip-c">₹ Saved today</div></div>
+  </div>
+  <div class="metric-grid">
+    <div class="metric"><span class="metric-icon green">▣</span><div><small>ITEMS IN CART</small><b id="metricItems">0</b><small class="muted">Across all categories</small></div></div>
+    <div class="metric"><span class="metric-icon purple">₹</span><div><small>CURRENT TOTAL</small><b id="metricTotal">₹0</b><small class="muted">Including estimated tax</small></div></div>
+    <div class="metric"><span class="metric-icon orange">✦</span><div><small>SMART SAVINGS</small><b id="metricSavings">₹0</b><small class="muted">Deals & coupon savings</small></div></div>
+    <div class="metric"><span class="metric-icon blue">⌖</span><div><small>SHOPPING PROGRESS</small><b id="metricProgress">0%</b><small class="muted">Of your shopping list</small></div></div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">CURATED FOR YOUR TRIP</div><h2>Discover products</h2></div><span class="count" id="productCount">16 products</span></div>
+  <div class="tools-row"><label class="search"><span>⌕</span><input id="search" placeholder="Search products, brands or codes..." autocomplete="off"><button id="voiceBtn" title="Voice search">🎙</button></label><div class="filter" id="filters"><button class="filter-btn selected" data-cat="All">All</button><button class="filter-btn" data-cat="Fruits">Fruits</button><button class="filter-btn" data-cat="Vegetables">Vegetables</button><button class="filter-btn" data-cat="Dairy">Dairy</button><button class="filter-btn" data-cat="Bakery">Bakery</button><button class="filter-btn" data-cat="Pantry">Pantry</button><button class="filter-btn" data-cat="Household">Household</button></div></div>
+  <div class="product-grid" id="products"></div>
+  <div class="section-head suggestion-head"><div><div class="eyebrow">CARTIQ RECOMMENDS</div><h2>Complete your basket</h2></div><span class="ai-label">✦ SMART SUGGESTIONS</span></div>
+  <div class="recommendations" id="recommendations"></div>
+</section>
+
+<section class="view" id="view-cart">
+ <div class="page-title"><div><div class="eyebrow">LIVE CART MANAGEMENT</div><h1>Your smart cart</h1><p>Everything updates instantly as you add, remove or change quantities.</p></div><span class="live-pill"><i></i> Live session</span></div>
+ <div class="cart-layout">
+  <div class="panel cart-main"><div class="panel-head"><div><h2>Cart items <span class="pill" id="cartPill">0</span></h2><p>Review your selections before checkout.</p></div><button class="link-btn" id="clearCart">Clear cart</button></div><div id="cartRows"></div>
+   <div class="scanner-panel"><div class="scanner-title"><div class="scan-icon">▥</div><div><b>Quick scan & add</b><small>Use a product code or your device camera.</small></div></div><form id="codeForm"><input id="codeInput" placeholder="Enter code (e.g. 2001)"><button class="primary small">Add code</button></form><button class="outline" id="cameraBtn">▣ Start camera scanner</button><video id="camera" playsinline></video><p class="hint" id="scanHint">Camera scanning requires browser support and camera permission. You can always use the product code.</p></div>
+  </div>
+  <div class="right-stack">
+   <div class="panel budget-panel"><div class="panel-head"><div><h2>Budget tracker</h2><p>Set a spending limit for this trip.</p></div><span class="budget-icon">◎</span></div><div class="budget-edit"><span>My budget</span><div><span>₹</span><input id="budgetInput" type="number" min="1" value="2000"></div><button id="saveBudget">Save</button></div><div class="budget-numbers"><b id="budgetSpent">₹0</b><span id="budgetRemaining">₹2,000 remaining</span></div><div class="progress"><i id="budgetBar"></i></div><small id="budgetStatus">You're comfortably within your budget.</small></div>
+   <div class="panel bill-panel"><h2>Order summary</h2><div class="bill-row"><span>Subtotal</span><b id="subtotal">₹0.00</b></div><div class="bill-row"><span>Offers & discount</span><b class="green-text" id="discount">− ₹0.00</b></div><div class="bill-row"><span>Estimated tax (5%)</span><b id="tax">₹0.00</b></div><div class="bill-row total"><span>Estimated total</span><b id="total">₹0.00</b></div><div class="coupon"><input id="coupon" placeholder="Promo code"><button id="applyCoupon">Apply</button></div><small id="couponMsg">Use <b>SMART10</b> for 10% off.</small><button class="primary checkout" id="checkout">Review & checkout <span>→</span></button><div class="secure">♢ Demo checkout · No real payment</div></div>
+  </div>
+ </div>
+ <div class="panel aisle-panel"><div class="panel-head"><div><h2>Find items in store</h2><p>Simple aisle guide based on product categories.</p></div><span class="ai-label">STORE GUIDE</span></div><div class="aisles" id="aisles"></div></div>
+</section>
+
+<section class="view" id="view-list">
+ <div class="page-title"><div><div class="eyebrow">PLAN BEFORE YOU SHOP</div><h1>Shopping list</h1><p>Build a checklist and add items to your cart when you're ready.</p></div></div>
+ <div class="panel list-panel"><div class="list-add"><input id="listInput" placeholder="Add an item to your shopping list..."><button class="primary" id="addList">+ Add item</button></div><div class="list-toolbar"><b>Your list <span class="pill" id="listCount">0</span></b><button class="link-btn" id="clearList">Clear completed</button></div><div id="listRows"></div><div class="list-footer" id="listFooter">Your list is empty — add a few things to get started.</div></div>
+ <div class="panel list-tip"><span>✦</span><div><b>Smart tip</b><p>Check off items as you shop, then use “Add to cart” to move matching products into your smart cart.</p></div></div>
+</section>
+
+<section class="view" id="view-insights">
+ <div class="page-title"><div><div class="eyebrow">SHOPPING ANALYTICS</div><h1>Spending insights</h1><p>A clear view of this shopping session, category mix and potential savings.</p></div><span class="live-pill">SESSION REPORT</span></div>
+ <div class="insight-grid"><div class="panel insight-total"><small>ESTIMATED SPEND</small><b id="insightSpend">₹0.00</b><span>Current cart total including tax</span></div><div class="panel insight-total"><small>UNITS IN CART</small><b id="insightUnits">0</b><span>Individual product quantities</span></div><div class="panel insight-total"><small>POTENTIAL SAVINGS</small><b id="insightSave">₹0.00</b><span>Coupon and deal discounts</span></div></div>
+ <div class="insight-columns"><div class="panel"><div class="panel-head"><div><h2>Category breakdown</h2><p>Subtotal share by category.</p></div></div><div id="categoryBreakdown"></div></div><div class="panel"><div class="panel-head"><div><h2>Smart shopping tips</h2><p>Suggestions based on your current basket.</p></div></div><div id="insightTips" class="tips-list"></div></div></div>
+ <div class="panel history-panel"><div class="panel-head"><div><h2>Session activity</h2><p>Recent actions in your shopping session.</p></div><button class="link-btn" id="clearActivity">Clear history</button></div><div id="activity"></div></div>
+</section>
+<footer>© 2026 CartIQ <span>Intelligent shopping, made simple ✦</span></footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="backdrop" id="checkoutModal"><div class="modal"><button class="close" data-close>×</button><div class="success-icon">✓</div><div class="eyebrow">FINAL ORDER REVIEW</div><h2>Ready to check out?</h2><p class="modal-sub">Confirm your basket. This demo will simulate an order confirmation.</p><div id="reviewLines" class="review-lines"></div><div class="modal-total"><span>Estimated payable</span><b id="reviewTotal">₹0.00</b></div><div class="notice">🔒 Demo mode: no payment details are collected and no money is charged.</div><button class="primary full" id="placeOrder">Place demo order →</button></div></div>
+<div class="backdrop" id="receiptModal"><div class="modal"><button class="close" data-close>×</button><div class="success-icon">✓</div><div class="eyebrow">ORDER CONFIRMED</div><h2>You're all set!</h2><p class="modal-sub">Your demo order has been created successfully.</p><div class="receipt" id="receiptId"></div><div id="receiptLines" class="review-lines"></div><div class="modal-total"><span>Order total</span><b id="receiptTotal"></b></div><button class="primary full" id="done">Continue shopping →</button></div></div>
+<script src="app.js"></script>
+</body></html>
